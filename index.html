@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow – Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-card" role="main">
+    <div class="brand">
+      <span class="brand-icon">✅</span>
+      <h1 class="brand-name">TaskFlow</h1>
+    </div>
+    <p class="brand-tagline">Simple task management for your team</p>
+
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          placeholder="Enter your username"
+          autocomplete="username"
+          aria-required="true"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          aria-required="true"
+        />
+      </div>
+
+      <p id="login-error" class="error-msg" role="alert" aria-live="polite" hidden></p>
+
+      <button id="login-btn" type="submit" class="btn btn-primary btn-full">
+        Sign In
+      </button>
+    </form>
+
+    <p class="hint-text">
+      Demo credentials: <strong>admin</strong> / <strong>password123</strong>
+    </p>
+  </div>
+
+  <script>
+    // Redirect if already logged in
+    if (sessionStorage.getItem('taskflow_user')) {
+      window.location.href = 'app.html';
+    }
+
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const errorEl = document.getElementById('login-error');
+
+      // Simple credential check (demo only – not for production)
+      const VALID_USERS = { admin: 'password123', user: 'test1234' };
+
+      if (!username || !password) {
+        errorEl.textContent = 'Please enter both username and password.';
+        errorEl.hidden = false;
+        return;
+      }
+
+      if (VALID_USERS[username] && VALID_USERS[username] === password) {
+        sessionStorage.setItem('taskflow_user', username);
+        window.location.href = 'app.html';
+      } else {
+        errorEl.textContent = 'Invalid username or password. Please try again.';
+        errorEl.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow – My Tasks</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="app-page">
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="navbar-brand">
+      <span class="brand-icon">✅</span>
+      <span class="brand-name">TaskFlow</span>
+    </div>
+    <div class="navbar-right">
+      <span id="current-user" class="user-badge" aria-label="Logged in user"></span>
+      <button id="logout-btn" class="btn btn-outline" aria-label="Log out">Logout</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container" role="main">
+    <h2 class="page-title">My Tasks</h2>
+
+    <!-- Summary Stats -->
+    <div class="stats-row" aria-label="Task summary">
+      <div class="stat-card">
+        <span id="stat-total" class="stat-number">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-card">
+        <span id="stat-pending" class="stat-number">0</span>
+        <span class="stat-label">Pending</span>
+      </div>
+      <div class="stat-card">
+        <span id="stat-completed" class="stat-number">0</span>
+        <span class="stat-label">Completed</span>
+      </div>
+    </div>
+
+    <!-- Add Task -->
+    <section class="add-task-section" aria-label="Add new task">
+      <form id="add-task-form">
+        <div class="add-task-row">
+          <input
+            id="task-input"
+            name="task"
+            type="text"
+            placeholder="What needs to be done?"
+            aria-label="New task description"
+            maxlength="200"
+          />
+          <select id="task-priority" name="priority" aria-label="Task priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button id="add-task-btn" type="submit" class="btn btn-primary" aria-label="Add task">
+            + Add Task
+          </button>
+        </div>
+        <p id="task-error" class="error-msg" role="alert" aria-live="polite" hidden></p>
+      </form>
+    </section>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar" role="group" aria-label="Filter tasks">
+      <button id="filter-all"       class="filter-btn active" data-filter="all"       aria-pressed="true">All</button>
+      <button id="filter-pending"   class="filter-btn"        data-filter="pending"   aria-pressed="false">Pending</button>
+      <button id="filter-completed" class="filter-btn"        data-filter="completed" aria-pressed="false">Completed</button>
+      <button id="clear-completed"  class="btn btn-danger-outline ml-auto" aria-label="Clear completed tasks">
+        Clear Completed
+      </button>
+    </div>
+
+    <!-- Task List -->
+    <ul id="task-list" class="task-list" aria-label="Task list" aria-live="polite">
+      <!-- Tasks injected here by app.js -->
+    </ul>
+
+    <p id="empty-state" class="empty-state" hidden>No tasks here. Add one above!</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
